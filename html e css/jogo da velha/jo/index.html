@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caça ao Tesouro (Aventura de Texto)</title>
+    <style>
+        /* ESTILOS CSS */
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #0d1a26; /* Fundo de aventura */
+            color: #d4d4d4;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #1a2c3a;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            max-width: 600px;
+            width: 90%;
+            text-align: left;
+            border: 2px solid #3a6b8d;
+        }
+
+        h1 {
+            color: #ffcc00; /* Dourado */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #story-text {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            white-space: pre-wrap; /* Permite quebras de linha no texto */
+        }
+
+        .actions button {
+            padding: 10px 15px;
+            font-size: 1em;
+            margin-right: 10px;
+            background-color: #3a6b8d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .actions button:hover {
+            background-color: #2a5a7d;
+        }
+        
+        #message {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>O Último Tesouro da Floresta</h1>
+        
+        <div id="story-text"></div>
+        
+        <div class="actions" id="game-actions">
+            </div>
+        
+        <div id="message"></div>
+        
+        <button onclick="startGame()" style="margin-top: 20px; background-color: #ffcc00; color: black;">Começar Aventura</button>
+    </div>
+
+    <script>
+        // LÓGICA JAVASCRIPT
+        
+        // Definição dos estados do jogo
+        const gameStates = {
+            inicio: {
+                text: "Você acorda em uma clareira na Floresta Sombria. Há dois caminhos à sua frente: uma trilha estreita para a **NORTE** e uma ponte de madeira velha para o **LESTE**.",
+                options: [
+                    { text: "Seguir para NORTE", next: "trilha" },
+                    { text: "Atravessar a LESTE", next: "ponte" }
+                ]
+            },
+            trilha: {
+                text: "A trilha leva a um portão de ferro trancado. Você pode tentar **ARROMBAR** a fechadura ou voltar para o **INÍCIO**.",
+                options: [
+                    { text: "Tentar ARROMBAR", next: "arrombar" },
+                    { text: "Voltar para o INÍCIO", next: "inicio" }
+                ]
+            },
+            ponte: {
+                text: "Você atravessa a ponte,

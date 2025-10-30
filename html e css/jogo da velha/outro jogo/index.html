@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedra, Papel e Tesoura</title>
+    <style>
+        /* ESTILOS CSS */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #34495e; /* Fundo escuro */
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #2c3e50;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            color: #ecf0f1;
+            margin-bottom: 30px;
+        }
+
+        .choices {
+            margin-bottom: 30px;
+        }
+
+        .choices button {
+            padding: 20px 30px;
+            margin: 0 10px;
+            font-size: 2em;
+            background-color: #e67e22; /* Laranja */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .choices button:hover {
+            background-color: #d35400;
+        }
+
+        #result {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            min-height: 40px; /* Garante espaço para a mensagem */
+        }
+
+        #score-board {
+            font-size: 1.1em;
+            padding: 10px;
+            border: 1px solid #7f8c8d;
+            border-radius: 5px;
+            background-color: #34495e;
+        }
+
+        /* Cores para resultado */
+        .win { color: #2ecc71; } /* Verde */
+        .lose { color: #e74c3c; } /* Vermelho */
+        .draw { color: #f1c40f; } /* Amarelo */
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Pedra, Papel e Tesoura</h1>
+
+        <div class="choices">
+            <button onclick="playGame('pedra')">✊ Pedra</button>
+            <button onclick="playGame('papel')">✋ Papel</button>
+            <button onclick="playGame('tesoura')">✌️ Tesoura</button>
+        </div>
+
+        <div id="result">Faça sua jogada!</div>
+
+        <div id="score-board">
+            Placar: Você <span id="playerScore">0</span> | Computador <span id="computerScore">0</span>
+        </div>
+    </div>
+
+    <script>
+        // LÓGICA JAVASCRIPT
+        let playerScore = 0;
+        let computerScore = 0;
+        
+        const resultDisplay = document.getElementById('result');
+        const playerScoreDisplay = document.getElementById('playerScore');
+        const computerScoreDisplay = document.getElementById('computerScore');
+
+        const choices = ['pedra', 'papel', 'tesoura'];
+
+        // Função principal do jogo
+        function playGame(playerChoice) {
+            const computerChoice = getComputerChoice();
+            const result = determineWinner(playerChoice, computerChoice);
+            
+            displayResult(playerChoice, computerChoice, result);
+            updateScore(result);
+        }
+
+        // Gera a jogada do computador
+        function getComputerChoice() {
+            const randomIndex = Math.floor(Math.random() * 3);
+            return choices[randomIndex];
+        }
+
+        // Determina quem ganhou
+        function determineWinner(player, computer) {
+            if (player === computer) {
+                return 'draw'; // Empate
+            } else if (
+                (player === 'pedra' && computer === 'tesoura') ||
+                (player === 'papel' && computer === 'pedra') ||
+                (player === 'tesoura' && computer === 'papel')
+            ) {
+                return 'win'; // Vitória do jogador
+            } else {
+                return 'lose'; // Derrota do jogador
+            }
+        }
+
+        // Atualiza a interface com o resultado
+        function displayResult(player, computer, result) {
+            let message = `Você escolheu ${player} e o computador escolheu ${computer}. `;
+            
+            if (result === 'win') {
+                message += "VOCÊ GANHOU!";
+                resultDisplay.className = 'win';
+            } else if (result === 'lose') {
+                message += "VOCÊ PERDEU!";
+                resultDisplay.className = 'lose';
+            } else {
+                message += "EMPATE!";
+                resultDisplay.className = 'draw';
+            }
+            
+            resultDisplay.textContent = message;
+        }
+
+        // Atualiza o placar
+        function updateScore(result) {
+            if (result === 'win') {
+                playerScore++;
+            } else if (result === 'lose') {
+                computerScore++;
+            }
+            playerScoreDisplay.textContent = playerScore;
+            computerScoreDisplay.textContent = computerScore;
+        }
+
+        // Inicia o jogo
+        // Não precisamos de um reset, o placar é zerado manualmente e o jogo está sempre ativo.
+        
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+.luis {
+    luis: 2px solid red;
+margin-right: 600px;
+    margin-left: 600px;
+    margin-top: 70px;
+    margin-bottom: 50px;
+}
+
+.pato {
+    luispato: dotted 5px blue;
+    margin-right: 600px;
+    margin-left: 600px;
+    margin-top: 70px;
+    margin-bottom: 50px;
+}
+
+.luispato {
+    luispato: dotted 5px blue;
+    margin-right: 600px;
+    margin-left: 600px;
+    margin-top: 70px;
+    margin-bottom: 50px;
+}
+
+
+

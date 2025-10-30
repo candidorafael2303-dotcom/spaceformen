@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Velocidade de Clique</title>
+    <style>
+        /* ESTILOS CSS SIMPLES */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #34495e; /* Fundo azul escuro */
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #2c3e50;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ecf0f1;
+        }
+
+        #timer {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #f39c12; /* Laranja */
+            margin: 10px 0;
+        }
+
+        #score {
+            font-size: 3em;
+            color: #2ecc71; /* Verde */
+            margin-bottom: 30px;
+        }
+
+        #clickButton {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            background-color: #e74c3c; /* Vermelho */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        #clickButton:hover {
+            background-color: #c0392b;
+        }
+
+        #clickButton:disabled {
+            background-color: #95a5a6; /* Cinza quando desabilitado */
+            cursor: not-allowed;
+        }
+        
+        #message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Teste de Velocidade de Clique</h1>
+        <p>Você tem **5 segundos** para clicar o máximo de vezes!</p>
+        
+        <div id="timer">Pronto!</div>
+        <div id="score">Cliques: 0</div>
+
+        <button id="clickButton" onclick="startGame()">Começar!</button>
+        
+        <div id="message">Clique em "Começar!" para iniciar o desafio.</div>
+    </div>
+
+    <script>
+        // LÓGICA JAVASCRIPT
+        let score = 0;
+        let timeLeft = 5; // Duração do jogo em segundos
+        let gameTimer;
+        let gameActive = false;
+
+        const timerDisplay = document.getElementById('timer');
+        const scoreDisplay = document.getElementById('score');
+        const clickButton = document.getElementById('clickButton');
+        const messageDisplay = document.getElementById('message');
+
+        // Função para iniciar o jogo
+        function startGame() {
+            if (gameActive) return; 
+
+            gameActive = true;
+            score = 0;
+            timeLeft = 5;
+            scoreDisplay.textContent = `Cliques: ${score}`;
+            clickButton.textContent = "CLIQUE AQUI!";
+            clickButton.onclick = increaseScore; // Muda a função do clique
+            messageDisplay.textContent = "VAI LÁ! CLIQUE, CLIQUE, CLIQUE!";
+
+            // Inicia o cronômetro
+            timerDisplay.textContent = `${timeLeft.toFixed(1)}s`;
+            
+            gameTimer = setInterval(() => {
+                timeLeft -= 0.1;
+                timerDisplay.textContent = `${timeLeft.toFixed(1)}s`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimer);
+                    endGame();
+                }
+            }, 100);
+        }
+
+        // Função chamada a cada clique
+        function increaseScore() {
+            if (gameActive) {
+                score++;
+                scoreDisplay.textContent = `Cliques: ${score}`;
+            }
+        }
+
+        // Função para finalizar o jogo
+        function endGame() {
+            gameActive = false;
+            clickButton.onclick = startGame; // Volta a função para iniciar o jogo
+            clickButton.textContent = "Jogar Novamente";
+            timerDisplay.textContent = "TEMPO ESGOTADO!";
+            messageDisplay.textContent = `FIM! Você fez ${score} cliques.`;
+        }
+        
+    </script>
+
+</body>
+</html>
